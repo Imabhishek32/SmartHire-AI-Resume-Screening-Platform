@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<div class="col-md-7 col-lg-5 mx-auto"><h1 class="h3">{{ title }}</h1>
+{% if validlink == False %}<p>This reset link is invalid or has expired.</p>{% else %}
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}{% for f in form %}<div class="mb-3">{{ f.label_tag }}<div>{{ f }}</div><small class="text-secondary">{{ f.help_text|safe }}</small><div class="text-danger">{{ f.errors }}</div></div>{% endfor %}<button class="btn btn-primary">{{ title }}</button></form>{% endif %}
+{% if login %}<p class="mt-3"><a href="{% url 'register' %}">Create account</a> or <a href="{% url 'password_reset' %}">reset password</a></p>{% endif %}</div>
+<style>input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:.4rem;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color);border-radius:6px}</style>{% endblock %}
